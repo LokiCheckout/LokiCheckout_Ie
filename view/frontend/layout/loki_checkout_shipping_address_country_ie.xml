@@ -24,7 +24,7 @@
                 <argument name="field_label" xsi:type="string" translate="true">Eircode</argument>
                 <argument name="placeholder" xsi:type="string">D02 AF30</argument>
                 <argument name="field_attributes" xsi:type="array">
-                    <item name="x-mask" xsi:type="string">a99 ****</item>
+                    <item name="x-mask" xsi:type="string">a** ****</item>
                 </argument>
             </arguments>
         </referenceBlock>
