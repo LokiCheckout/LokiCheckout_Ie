@@ -2,7 +2,8 @@
     "module_name": "LokiCheckout_Ie",
     "composer_name": "loki-checkout/magento2-ie",
     "sequence": [
-        "LokiCheckout_Core"
+        "LokiCheckout_Core",
+        "Magento_Directory"
     ],
     "php_versions": [
         "8.2",
