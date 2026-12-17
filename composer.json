@@ -12,6 +12,7 @@
         "php": ">=8.2 <8.6"
     },
     "require-dev": {
+        "laminas/laminas-http": "^2.24",
         "loki-checkout/magento2-functional-tests": "@dev",
         "loki/magento2-components": "^2.11",
         "loki/magento2-functional-tests": "@dev",

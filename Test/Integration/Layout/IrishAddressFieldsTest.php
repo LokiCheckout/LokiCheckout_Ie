@@ -4,25 +4,19 @@ declare(strict_types=1);
 namespace LokiCheckout\Ie\Test\Integration\Layout;
 
 use Loki\Components\Util\Controller\LayoutLoader;
-use LokiCheckout\Core\ViewModel\CheckoutState;
-use LokiCheckout\Ie\Test\Integration\ObjectManagerTrait;
-use Magento\Checkout\Model\Session as CheckoutSession;
-use Magento\Framework\DataObject;
+use LokiCheckout\Ie\Test\Integration\CheckoutCartTrait;
 use Magento\Framework\View\Element\AbstractBlock;
 use Magento\Framework\View\LayoutInterface;
-use Magento\Quote\Api\CartRepositoryInterface;
-use Magento\Quote\Model\Quote;
 use Magento\Quote\Test\Fixture\GuestCart as GuestCartFixture;
 use Magento\TestFramework\Fixture\AppArea;
 use Magento\TestFramework\Fixture\DataFixture;
-use Magento\TestFramework\Fixture\DataFixtureStorageManager;
 use PHPUnit\Framework\TestCase;
 
 #[DataFixture(GuestCartFixture::class, as: 'cart')]
 #[AppArea('frontend')]
 class IrishAddressFieldsTest extends TestCase
 {
-    use ObjectManagerTrait;
+    use CheckoutCartTrait;
 
     private const EIRCODE_MASK = 'a** ****';
 
@@ -75,20 +69,7 @@ class IrishAddressFieldsTest extends TestCase
 
     private function getLayout(string $shippingCountryId, string $billingCountryId): LayoutInterface
     {
-        $fixture = $this->get(DataFixtureStorageManager::class)->getStorage()->get('cart');
-        $this->assertInstanceOf(DataObject::class, $fixture);
-
-        $cart = $this->get(CartRepositoryInterface::class)->get((int)$fixture->getId());
-        $this->assertInstanceOf(Quote::class, $cart);
-        $cart->getShippingAddress()->setCountryId($shippingCountryId);
-        $cart->getBillingAddress()->setCountryId($billingCountryId);
-
-        $checkoutState = $this->get(CheckoutState::class);
-        $checkoutState->setQuote($cart);
-        $quoteId = $cart->getId();
-        $this->assertIsNumeric($quoteId);
-        $checkoutState->setQuoteId((int)$quoteId);
-        $this->get(CheckoutSession::class)->replaceQuote($cart);
+        $this->prepareCart($shippingCountryId, $billingCountryId);
 
         return $this->get(LayoutLoader::class)->load(['checkout_index_index'], [], true);
     }
