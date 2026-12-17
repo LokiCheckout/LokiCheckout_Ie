@@ -36,9 +36,11 @@ for (const theme of THEMES) {
         });
 
         test('should reject an invalid Eircode', async function ({page}) {
+            await page.reload();
             const postcodeField = new Field(page, 'shipping.postcode');
             const messages = page.locator('#loki-checkout-shipping-address-postcode-messages');
 
+            await expect(postcodeField.getLabelLocator()).toHaveText(/^\s*Eircode\s*\*?\s*$/);
             await postcodeField.fill('B123456');
             await expect(postcodeField.getLocator()).toHaveValue('B12 3456');
             await expect(postcodeField.getLocator()).toHaveAttribute('aria-invalid', 'true');
